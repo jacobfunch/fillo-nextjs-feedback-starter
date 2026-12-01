@@ -1,0 +1,29 @@
+{
+  "id": "nextjs-settings-feedback",
+  "schema": {
+    "version": 1,
+    "title": "Settings feedback",
+    "pages": [
+      {
+        "id": "feedback",
+        "blocks": [
+          {
+            "id": "score",
+            "kind": "rating",
+            "label": "Rate this page",
+            "max": 5,
+            "required": true
+          },
+          {
+            "id": "note",
+            "kind": "long_text",
+            "label": "What went wrong?"
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "submitLabel": "Send feedback"
+    }
+  }
+}
