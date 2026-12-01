@@ -1,9 +1,9 @@
 "use client";
 
-import { createClient, Fillo } from "@usefillo/react";
+import { FilloForm, type FormSchema } from "@usefillo/react";
+import starter from "../starter-form.json";
 
-const publishableKey = process.env.NEXT_PUBLIC_FILLO_KEY;
-const fillo = publishableKey ? createClient({ key: publishableKey }) : null;
+const formId = process.env.NEXT_PUBLIC_FILLO_FORM_ID?.trim();
 
 export function FeedbackCard() {
   return (
@@ -15,47 +15,27 @@ export function FeedbackCard() {
         </div>
       </div>
 
-      {!fillo ? (
-        <aside className="setup" role="status">
-          <strong>Preview mode</strong>
-          <span>
-            Add <code>NEXT_PUBLIC_FILLO_KEY</code> to connect this form to Fillo. You can then
-            collect responses.
-          </span>
-        </aside>
-      ) : null}
-
-      {fillo ? (
-        <Fillo.Form
-          client={fillo}
-          id="nextjs-settings-feedback"
-          title="Settings feedback"
-          settings={{ submitLabel: "Send feedback" }}
-          showTitle={false}
-        >
-          <Fillo.Rating id="score" label="Rate this page" max={5} required />
-          <Fillo.LongText id="note" label="What went wrong?" />
-        </Fillo.Form>
+      {formId ? (
+        <FilloForm formId={formId} showTitle={false} />
       ) : (
-        <Fillo.Form
-          id="nextjs-settings-feedback"
-          title="Settings feedback"
-          settings={{ submitLabel: "Send feedback" }}
-          showTitle={false}
-          renderOnly
-          renderSuccess={() => (
-            <div className="preview-success">
-              <span aria-hidden="true">✓</span>
-              <h3>Preview finished</h3>
-              <p>
-                We did not send or save your feedback. Add a publishable key to collect responses.
-              </p>
-            </div>
-          )}
-        >
-          <Fillo.Rating id="score" label="Rate this page" max={5} required />
-          <Fillo.LongText id="note" label="What went wrong?" />
-        </Fillo.Form>
+        <>
+          <aside className="setup" role="status">
+            <strong>Preview mode</strong>
+            <span>Set <code>NEXT_PUBLIC_FILLO_FORM_ID</code> to your published form ID to collect feedback.</span>
+          </aside>
+          <FilloForm
+            form={starter.schema as FormSchema}
+            renderOnly
+            showTitle={false}
+            renderSuccess={() => (
+              <div className="preview-success">
+                <span aria-hidden="true">✓</span>
+                <h3>Preview finished</h3>
+                <p>Your answers stayed in this preview.</p>
+              </div>
+            )}
+          />
+        </>
       )}
     </section>
   );

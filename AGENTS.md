@@ -9,63 +9,34 @@ The app controls the settings page, session, layout, styles and success state.
 Fillo controls the form schema, validation, responses, versions, exports and
 delivery.
 
-## Start
+## Work on the app
 
-1. Read `README.md`.
-2. Read `app/FeedbackCard.tsx`.
-3. Run `npm install`.
-4. Run `npm run build`.
-5. Run `npm run dev`.
-6. Remove the Fillo key and check Preview mode.
-7. For Fillo work, run `npx @usefillo/cli@latest skill install`.
-8. Follow the installed `build-with-fillo` skill.
+Read `README.md` and `app/FeedbackCard.tsx`. Run `npm install`, `npm run build`
+and `npm run dev`. Keep accessible native controls, keyboard behavior and the
+existing layout. Maintain light and dark styling.
 
-## Files
+With `NEXT_PUBLIC_FILLO_FORM_ID` empty the app must preview `starter-form.json`
+without sending answers or files. With a published form ID it must fetch that
+definition and submit to it. Keep account and storage credentials out of the
+client. Verify preview and live behavior independently.
 
-- `app/page.tsx`: settings page and product layout.
-- `app/FeedbackCard.tsx`: form schema and connected or preview state.
-- `app/styles.css`: page styles and Fillo form styles.
-- `app/layout.tsx`: global Fillo stylesheet and page metadata.
+## Work on the form
 
-## IDs to keep
+Use the existing authorized connection to the target project. If you need a
+connection, run `npx @usefillo/cli@latest login --headless` and share the
+approval link.
 
-- Form ID: `nextjs-settings-feedback`
-- Rating field ID: `score`
-- Note field ID: `note`
+For a new form, push `starter-form.json` and set `NEXT_PUBLIC_FILLO_FORM_ID`
+to the returned published `formId`. For later edits, pull that ID, keep the
+base revision and field IDs, then push the requested change. A routine push
+publishes directly. If it returns `requiresReview`, read the combined draft
+and publish its exact fingerprint through the same connection when the request
+covers those changes. On a conflict, pull again and reconcile.
 
-Keep these IDs after the first response. Fillo uses the field IDs as stored
-answer keys. You can change labels and help text.
-
-## Rules
-
-- Keep the form in the product page. Do not replace it with an iframe or another
-  survey page.
-- Keep Preview mode. It must show the form without sending a response.
-- Do not put an `fsk_` key, identity secret, webhook secret, login token or
-  storage credential in browser code or committed files.
-- Use only a public `pk_` key to sync the form schema. A published form does not
-  use this key to accept a response.
-- Create verified respondent hashes in server-only code.
-- Put field conditions in the form schema. Do not change the schema for each
-  visitor.
-- Use the default accessible controls unless the task requires a custom
-  renderer. Keep labels, errors, focus and keyboard controls accessible.
-- Do not add analytics, a state library or another form backend.
-
-## Checks
-
-- `npm run build` passes.
-- Preview mode shows the form and does not send a response.
-- The desktop and mobile pages do not overflow.
-- With a key, Fillo stages or loads the form according to the workspace sync
-  setting.
-- An empty rating shows an accessible error.
-- Submit one authorised test response. Find it in Fillo before you report that
-  the form works.
-
-When you finish, report the build result. State the next action in Fillo:
-connect the form, publish it or check the response. Do not report private
-workspace URLs.
+Preserve `score` and `note` when editing the sample questions.
+Generate verified identity hashes on the application server when needed.
+Verify a fictional submission in Responses when authorized.
+Run the production build and check desktop and mobile layouts.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
